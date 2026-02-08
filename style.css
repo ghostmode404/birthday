@@ -1,0 +1,441 @@
+:root {
+    --primary-color: #fce4ec;
+    /* Soft Baby Pink */
+    --secondary-color: #f8bbd0;
+    --accent-color: #f06292;
+    --text-color: #000000;
+    /* Deep Black Text */
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(-45deg, #fce4ec, #f8bbd0, #e1f5fe, #f3e5f5);
+    /* Soft pretty colors */
+    background-size: 400% 400%;
+    animation: gradientBackground 12s ease infinite;
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+@keyframes gradientBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 10px;
+    /* Tighter padding */
+    text-align: center;
+    position: relative;
+    transition: background 0.8s ease, opacity 0.8s ease;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+#countdown-section .content {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 2rem;
+    /* Reduced spacing */
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 0.5rem;
+    /* Less space */
+    color: var(--text-color);
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+p {
+    font-size: 1rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    /* Less space */
+}
+
+.timer-container {
+    margin: 2rem 0;
+}
+
+.timer-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+#timer {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.time-block {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    padding: 1rem;
+    border-radius: 12px;
+    min-width: 80px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.time-block span {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #c2185b;
+}
+
+.time-block label {
+    font-size: 0.7rem;
+    color: #666;
+    text-transform: uppercase;
+}
+
+#start-btn {
+    background: var(--white);
+    color: #e73c7e;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.mic-hint {
+    font-size: 0.8rem;
+    margin-top: 1rem;
+    opacity: 0.7;
+}
+
+#reveal-section {
+    background: #fce4ec !important;
+    /* Baby Pink reveal */
+    overflow: hidden;
+}
+
+#image-frame-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8;
+    /* Higher opacity for more contrast */
+    z-index: 1;
+    filter: contrast(1.2) brightness(0.9);
+    /* Direct contrast enhancement */
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, rgba(252, 228, 236, 0.8) 100%);
+    z-index: 2;
+}
+
+.reveal-content {
+    position: relative;
+    z-index: 3;
+    padding: 0 10px;
+}
+
+#reveal-title {
+    font-size: 3rem;
+    /* Adjusted for tighter feel */
+    margin-bottom: 0.8rem;
+    color: #c2185b;
+    /* Pretty dark pink for black-like contrast */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#reveal-subtext {
+    font-size: 1.3rem;
+    font-family: 'Dancing Script', cursive;
+    color: #000;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 10px;
+    /* Brought down to the very bottom */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    color: #c2185b;
+    font-weight: bold;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translate(-50%, 0);
+    }
+
+    40% {
+        transform: translate(-50%, -10px);
+    }
+
+    60% {
+        transform: translate(-50%, -5px);
+    }
+}
+
+/* Section 3: Message */
+#message-section {
+    background: #fce4ec;
+    color: #000;
+    padding: 60px 20px;
+}
+
+.message-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    /* Desktop: side by side */
+    gap: 40px;
+    align-items: center;
+    /* Vertically centered */
+    text-align: left;
+}
+
+.text-content {
+    flex: 1.5;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    /* Tighter line height */
+    color: #000;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.text-content p {
+    margin-bottom: 20px;
+}
+
+.image-grid {
+    flex: 0.8;
+    /* Less space for images */
+    display: flex;
+    flex-direction: column;
+    /* Vertical stack on the right */
+    gap: 15px;
+    /* Tighter gap */
+    align-items: flex-end;
+    /* Align images to the right */
+}
+
+.shape-box {
+    width: 180px;
+    /* Reduced to balance with text */
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.shape-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.circle {
+    border-radius: 50%;
+}
+
+.heart {
+    border-radius: 60px;
+    /* Changed from heart to rounded rectangle for visibility */
+}
+
+.square {
+    border-radius: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .message-container {
+        gap: 30px;
+        padding: 0 10px;
+    }
+
+    .text-content {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    #timer {
+        gap: 0.5rem;
+    }
+
+    .time-block {
+        min-width: 55px;
+        padding: 0.5rem;
+    }
+
+    .time-block span {
+        font-size: 1.2rem;
+    }
+
+    #reveal-title {
+        font-size: 2.2rem;
+    }
+
+    .message-container {
+        flex-direction: row;
+        /* Match desktop: Side-by-side */
+        gap: 15px;
+        align-items: center;
+        /* Vertical alignment */
+    }
+
+    .text-content {
+        flex: 2;
+        padding: 15px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .image-grid {
+        flex: 1;
+        /* Less room for images on narrow screens */
+        display: flex;
+        flex-direction: column;
+        /* Vertical stack on the right */
+        gap: 10px;
+        align-items: center;
+    }
+
+    .shape-box {
+        width: 100px;
+        /* Small enough for side-by-side */
+        height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .message-container {
+        gap: 8px;
+    }
+
+    .text-content {
+        font-size: 0.85rem;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .shape-box {
+        width: 80px;
+        /* Even smaller for very small phones */
+        height: 80px;
+    }
+
+    #reveal-title {
+        font-size: 1.8rem;
+    }
+}
+
+
+
+
+
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.5s;
+}
+
+.delay-2 {
+    animation-delay: 1s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.typing-text::after {
+    content: '|';
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}

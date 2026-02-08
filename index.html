@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Special for You ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&family=Dancing+Script:wght@400..700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <!-- Section 1: Countdown -->
+    <section id="countdown-section" class="active">
+        <div class="content">
+            <h2 class="fade-in">Something special is loading…</h2>
+            <p class="fade-in delay-1">For someone who makes every day brighter 💫</p>
+
+            <div class="timer-container fade-in delay-2">
+                <p class="timer-label">Countdown to your special moment 🎂</p>
+                <div id="timer">
+                    <div class="time-block">
+                        <span id="hours">00</span>
+                        <label>Hours</label>
+                    </div>
+                    <div class="time-block">
+                        <span id="minutes">00</span>
+                        <label>Minutes</label>
+                    </div>
+                    <div class="time-block">
+                        <span id="seconds">10</span>
+                        <label>Seconds</label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="start-btn">Start the Countdown ✨</button>
+            <p class="mic-hint">Click the button to enable music & start</p>
+        </div>
+    </section>
+
+    <!-- Section 2: Reveal -->
+    <section id="reveal-section" class="hidden">
+        <div id="image-frame-bg"></div>
+        <div class="overlay"></div>
+        <div class="reveal-content">
+            <h1 id="reveal-title" class="typing-text"></h1>
+            <p id="reveal-subtext" class="fade-in"></p>
+        </div>
+        <div class="scroll-hint">Scroll down for a message... ↓</div>
+    </section>
+
+    <!-- Section 3: Personal Message -->
+    <section id="message-section" class="hidden">
+        <div class="message-container">
+            <div class="text-content">
+                <p>Happy Birthday to the one who makes life brighter! 🎉💖 You deserve all the love, happiness, and joy
+                    on your special day. May your birthday be filled with laughter, adventure, and unforgettable
+                    moments. ��🎂</p>
+                <p>Here's to celebrating you and the amazing person you are! 💖 May this year bring you success,
+                    fulfillment, and endless happiness. Wishing you a day as beautiful as you are! 🎂❤️</p>
+                <p>Sending you love, smiles, and best wishes on your special day! 💗 May all your dreams and wishes come
+                    true, and may this year be your best one yet! 🌈💖</p>
+            </div>
+            <div class="image-grid">
+                <div class="shape-box circle">
+                    <img src="img/img1.jpeg" alt="Image 1">
+                </div>
+                <div class="shape-box heart">
+                    <img src="img/img2.jpeg" alt="Image 2">
+                </div>
+                <div class="shape-box square">
+                    <img src="img/img3.jpeg" alt="Image 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <audio id="bg-music" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/04/Happy-Birthday-to-You-Acoustic-Guitar.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
